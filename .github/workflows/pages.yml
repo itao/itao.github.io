@@ -1,0 +1,122 @@
+name: Deploy public site to GitHub Pages
+
+# Publishes a staged artifact instead of the repository root, so repository-only
+# files (docs/, .github/, README.md) are never served on taoian.com.
+# The workflow runs on push to master and can be started manually.
+# See docs/publishing.md for the editorial workflow that leads to a merge.
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Stage public site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Stage public files into _site
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          rsync -a \
+            --exclude='/.git/' \
+            --exclude='/.github/' \
+            --exclude='/docs/' \
+            --exclude='/blog/_fixtures/' \
+            --exclude='/_site/' \
+            --exclude='/README.md' \
+            --exclude='/.gitignore' \
+            --exclude='.DS_Store' \
+            ./ _site/
+          echo "Staged file count: $(find _site -type f | wc -l)"
+
+      - name: Verify staged routes
+        run: |
+          set -euo pipefail
+          # Custom domain and Jekyll opt-out must survive staging.
+          test -f _site/CNAME
+          test "$(tr -d '[:space:]' < _site/CNAME)" = "taoian.com"
+          test -f _site/.nojekyll
+
+          # Existing public routes.
+          test -f _site/index.html
+          test -f _site/blog/index.html
+          test -f _site/db1.html
+          test -f _site/physio1.html
+          test -f _site/physio1-sw.js
+          test -f _site/physio1.webmanifest
+          test -d _site/assets/css
+          test -d _site/assets/images
+          test -f _site/bedtime/index.html
+          test -f _site/bedtime/sw.js
+          test -f _site/doors/index.html
+          test -f _site/kraken2026/index.html
+          test -d _site/db1/lib
+          test -f _site/ssdc1025/index.html
+          test -f _site/ssvc10-25/index.html
+          test -f _site/ssvc1025/index.html
+          test -f _site/ssvc1108/index.html
+
+          # Repository-only files must not be published.
+          test ! -e _site/docs
+          test ! -e _site/.github
+          test ! -e _site/README.md
+          test ! -e _site/blog/_fixtures
+
+      - name: Check staged HTML parses
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          import sys
+          from html.parser import HTMLParser
+
+          class Checker(HTMLParser):
+              pass
+
+          failures = []
+          staged = sorted(pathlib.Path("_site").rglob("*.html"))
+          if not staged:
+              sys.exit("No HTML files were staged.")
+          for path in staged:
+              try:
+                  Checker().feed(path.read_text(encoding="utf-8"))
+              except Exception as exc:  # noqa: BLE001 - report every parse failure
+                  failures.append(f"{path}: {exc}")
+          if failures:
+              sys.exit("HTML parse failures:\n" + "\n".join(failures))
+          print(f"Parsed {len(staged)} HTML files.")
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy public site
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

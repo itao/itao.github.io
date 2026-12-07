@@ -1,6 +1,12 @@
 # itao.github.io
 Personal website.
 
+## Publishing
+
+The blog editorial and release workflow is in
+[docs/publishing.md](docs/publishing.md). It is repository documentation only
+and is not part of the published site.
+
 ## Digital twin (`db1`)
 
 `db1.html` is the public, read-only Digital Build viewer. Its local ES modules,

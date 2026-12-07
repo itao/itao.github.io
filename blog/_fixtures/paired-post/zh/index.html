@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>未发布的测试样例 · 配对文章（中文）</title>
+    <link rel="alternate" hreflang="en" href="/blog/_fixtures/paired-post/" />
+    <link rel="alternate" hreflang="zh-Hans" href="/blog/_fixtures/paired-post/zh/" />
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 72px 24px;
+        background: #f4edd8;
+        color: #2e2418;
+        font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans SC", sans-serif;
+        line-height: 1.8;
+      }
+      .fixture-banner {
+        margin-bottom: 32px;
+        padding: 12px 16px;
+        border: 1px dashed #a86830;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      .fixture-switch {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 40px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(46, 36, 24, 0.15);
+      }
+      .fixture-switch a { color: #1a2744; }
+      .fixture-switch a[aria-current="page"] { font-weight: 700; }
+      h1 { font-family: "Noto Serif SC", Georgia, "Times New Roman", serif; line-height: 1.35; }
+      .fixture-copy { max-width: 600px; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #1c1810; color: #ede9d8; }
+        .fixture-switch { border-bottom-color: rgba(237, 233, 216, 0.15); }
+        .fixture-switch a { color: #9db0d3; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="fixture-banner">未发布的测试样例。此页面只存在于代码仓库中，不会进入 GitHub Pages 发布产物。</div>
+    <nav class="fixture-switch" aria-label="配对文章语言">
+      <a href="../" hreflang="en" lang="en">English view</a>
+      <a href="./" aria-current="page" hreflang="zh-Hans" lang="zh-Hans">中文视图</a>
+    </nav>
+    <main>
+      <p>测试样例 · 中文视图</p>
+      <h1>配对文章测试样例</h1>
+      <div class="fixture-copy">
+        <p>这段占位文字演示配对文章的中文部分。上方的语言链接会打开对应的英文视图，英文视图也可以链接回这里。</p>
+        <p>它不包含真实文章内容，也绝不会从公开的博客索引链接过去。</p>
+      </div>
+    </main>
+  </body>
+</html>

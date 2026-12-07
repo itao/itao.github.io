@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html data-theme="light" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blog · Ian Tao</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <script>
+      (function() {
+        var stored = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+        var storedLang = localStorage.getItem('lang');
+        document.documentElement.setAttribute('data-lang', storedLang || 'en');
+      })();
+    </script>
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/"><span class="lang-en">Home</span><span class="lang-zh">首页</span></a>
+      <a href="/blog/" aria-current="page"><span class="lang-en">Blog</span><span class="lang-zh">博客</span></a>
+    </nav>
+    <main class="blog-page">
+      <div class="blog-inner">
+        <header class="blog-header">
+          <p class="blog-kicker"><span class="lang-en">Writing</span><span class="lang-zh">文章</span></p>
+          <h1><span class="lang-en">Blog</span><span class="lang-zh">博客</span></h1>
+          <p class="blog-intro">
+            <span class="lang-en">Essays and notes, in English and Chinese.</span>
+            <span class="lang-zh">英文与中文的文章和随笔。</span>
+          </p>
+        </header>
+        <section class="blog-empty" aria-labelledby="empty-title">
+          <h2 id="empty-title"><span class="lang-en">No posts yet</span><span class="lang-zh">还没有文章</span></h2>
+          <p>
+            <span class="lang-en">The first post is being written and reviewed in both languages. Please check back soon.</span>
+            <span class="lang-zh">第一篇文章正在用中英文撰写和审阅，敬请期待。</span>
+          </p>
+        </section>
+      </div>
+    </main>
+    <button id="lang-toggle" aria-label="Switch language / 切换语言">
+      <span class="lang-en">中</span>
+      <span class="lang-zh">EN</span>
+    </button>
+    <button id="theme-toggle" aria-label="Toggle light/dark mode">
+      <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+    <script>
+      document.getElementById('theme-toggle').addEventListener('click', function() {
+        var root = document.documentElement;
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      });
+      document.getElementById('lang-toggle').addEventListener('click', function() {
+        var root = document.documentElement;
+        var next = root.getAttribute('data-lang') === 'en' ? 'zh' : 'en';
+        root.setAttribute('data-lang', next);
+        localStorage.setItem('lang', next);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>DB2 · Exterior study</title>
+  <link rel="icon" href="./icon.png" type="image/png">
+  <link rel="stylesheet" href="./viewer.css">
+  <script src="./viewer.js" defer></script>
+</head>
+<body>
+  <main class="viewer">
+    <header class="heading">
+      <h1>DB2</h1>
+      <p>Exterior study</p>
+    </header>
+    <div id="viewport" class="viewport">
+      <img id="still" class="still" src="./still.png" alt="Exterior preview of DB2 from the arrival side">
+    </div>
+    <p id="status" class="status" role="status">Loading the 3D view…</p>
+    <noscript><p class="status">The exterior preview is available above. Enable JavaScript for 3D controls.</p></noscript>
+    <div id="controls" class="controls" hidden>
+      <div class="toolbar">
+        <div class="presets" role="group" aria-label="View">
+          <button type="button" data-view="arrival" aria-pressed="true">Arrival</button>
+          <button type="button" data-view="garden" aria-pressed="false">Garden</button>
+          <button type="button" data-view="roof" aria-pressed="false">Aerial</button>
+        </div>
+        <div class="camera" role="group" aria-label="Camera">
+          <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+          <button type="button" id="reset">Reset view</button>
+        </div>
+      </div>
+      <p class="hint" id="hint">
+        <span class="mouse">Drag to orbit · Scroll to zoom</span>
+        <span class="touch">Drag to orbit · Pinch to zoom</span>
+        <span class="keyboard">Arrow keys to orbit · + / − to zoom · Home to reset</span>
+      </p>
+    </div>
+  </main>
+</body>
+</html>
